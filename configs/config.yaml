@@ -1,0 +1,51 @@
+# Database Configuration
+database:
+  url: "sqlite:///./data/study_planner.db"
+  echo: false
+  pool_pre_ping: true
+
+# Model Configuration
+model:
+  path: "data/models/recall_model.joblib"
+  calibration_method: "isotonic"  # Options: "platt", "isotonic"
+
+# Scheduler Configuration
+scheduler:
+  default_k: 20  # Default number of items to recommend
+  ml_adjustment_factor: 0.3  # How much ML affects interval adjustment
+  priority_overdue_boost: 0.1  # Boost per overdue day
+  hard_deadline_days: 7  # Days before hard deadline boost
+  hard_deadline_multiplier: 2.0  # Multiplier for hard deadline items
+  min_interval_days: 1  # Minimum interval in days
+  max_interval_days: 365  # Maximum interval in days
+
+# Feature Engineering Configuration
+features:
+  rolling_window: 10  # Number of reviews for rolling accuracy
+  response_time_max: 60.0  # Maximum response time for normalization (seconds)
+  default_quality: 3  # Default quality if never reviewed
+
+# API Configuration
+api:
+  host: "0.0.0.0"
+  port: 8000
+  reload: true
+  cors_origins:
+    - "http://localhost:8501"  # Streamlit default port
+    - "http://127.0.0.1:8501"
+
+# Logging Configuration
+logging:
+  level: "INFO"  # DEBUG, INFO, WARNING, ERROR, CRITICAL
+  file: "logs/app.log"
+  format: "%(asctime)s - %(name)s - %(levelname)s - %(message)s"
+  max_bytes: 10485760  # 10MB
+  backup_count: 5
+
+# Synthetic Data Generation
+synthetic:
+  n_users: 100
+  n_items_per_user: 50
+  n_reviews_per_item: 20
+  seed: 42
+
